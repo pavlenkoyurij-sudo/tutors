@@ -321,7 +321,7 @@
         shareButton.addEventListener("click", async () => {
             const shareData = {
                 title: "Каталог репетиторів онлайн/офлайн",
-                text: "Перегляньте каталог репетиторів",
+                text: "Рекомендую цей каталог репетиторів:",
                 url: 'https://pavlenkoyurij-sudo.github.io/tutors/'
             };
         
