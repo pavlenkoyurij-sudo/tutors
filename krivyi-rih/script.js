@@ -322,7 +322,7 @@
             const shareData = {
                 title: "Каталог репетиторів онлайн/офлайн",
                 text: "Рекомендую цей каталог репетиторів:",
-                url: 'https://pavlenkoyurij-sudo.github.io/tutors/'
+                url: 'https://pavlenkoyurij-sudo.github.io/tutors/krivyi-rih/index.html'
             };
         
             try {
