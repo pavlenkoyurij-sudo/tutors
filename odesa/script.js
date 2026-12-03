@@ -155,11 +155,15 @@
             
         };
 
+        const currentCity = "Одеса"; //поточне місто, яке буде підставлятися в шаблоні
+
         function renderTutors() {
 
             tutorGrid.innerHTML = "";
 
-            tutors.forEach(tutor => {
+            tutors.filter(tutor => tutor.online || tutor.city === currentCity)
+            .forEach(tutor => {
+                
                 
 
                 tutorGrid.innerHTML += `
