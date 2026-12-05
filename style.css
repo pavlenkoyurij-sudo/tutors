@@ -1148,6 +1148,42 @@ footer {
         }
     }
 
+    /* секція головного заголовка */
+    .main-heading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .site-logo {
+        width: 68px;
+        height: 68px;
+        object-fit: contain;
+        flex-shrink: 0;
+    }
+
+    main-heading h1 {
+        text-align: center;
+        margin: 0;
+    }
+
+    /*для телефонів*/
+    @media (max-width: 600px) {
+        .main-heading {
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .site-logo {
+            width: 48px;
+            height: 48px;
+        }
+
+    }    
+
 
 
 
