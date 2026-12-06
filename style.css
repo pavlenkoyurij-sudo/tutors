@@ -1152,10 +1152,10 @@ footer {
     .main-heading {
         display: flex;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-start;
         gap: 14px;
         max-width: 1000px;
-        margin: 0 auto;
+        margin: 0;
     }
 
     .site-logo {
