@@ -758,6 +758,34 @@ footer {
         transform: translateY(-2px);
     }
 
+    .link-city-section {
+        padding: 50px 20px;
+        text-align: center;
+        background-color: rgba(255,255,255,0.65);
+        backdrop-filter: blur(1px);
+    } 
+
+        /* Контейнер (div), у якому знаходяться посилання */
+    .link-city-section div {
+        text-align: center;       /* Центрує кнопки по горизонталі */
+        display: flex;
+        flex-wrap: wrap;         /* Дозволяє кнопкам переноситися на новий рядок */
+        justify-content: center; /* Вирівнює кнопки по центру */
+        gap: 10px;               /* Створює рівні відступи (10px) між кнопками */
+        padding: 0 15px;         /* Відступи зліва і справа на мобільних екранах */
+        }
+
+        /* Самі кнопки міст */
+    .link-city-btn {
+        display: inline-flex;    /* Робить кнопку повноцінним блоком */
+        align-items: center;     /* Вирівнює емодзі 📍 та текст по центру */
+        gap: 4px;                /* Додає невеликий відступ між 📍 та назвою міста */
+        padding: 8px 16px;
+        line-height: 1.2;        /* Виправляє накладання рядків */
+        text-decoration: none;
+        
+    }
+
     /* Стиль для кнопки сторінок інших міст  */
     .link-city-btn {
         background-color: #1e3a8a; /* Помаранчевий колір */
