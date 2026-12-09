@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Олена ENGLISH SPACE - Репетитор | Запоріжжя</title>
+
+    <style>
+        body {
+            background-color: #f5f0e8;
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            padding: 30px;
+        }
+
+        a[href] {
+            color: #0c033e;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .tutor-card {
+            background-color: #EEE6DA;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+            max-width: 700px;
+            margin: 30px auto;
+        }
+
+        .tutor-id {
+            font-size: 12px;
+            color: #555;
+            margin-top: 30px;
+            text-align: right;
+        }
+
+        .share-button {
+            display: inline-flex;
+            align-items: center;
+            background-color: #17076f;
+            color: #fff !important;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px !important;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .share-button:hover {
+            background-color: #220897;
+            
+        }
+    </style>
+    </head>
+    <body>
+
+        <a href="https://pavlenkoyurij-sudo.github.io/tutors/" class="share-button">◁ На головну</a>
+
+        <div class="tutor-card">
+
+            <img src="https://kvnivreuwjgxqekaswed.supabase.co/storage/v1/object/public/tutor-photos/default.jpeg" alt="Олена ENGLISH SPACE" width="200" height="200">
+
+            <h1>Олена ENGLISH SPACE</h1>
+
+            <p>Місто: Запоріжжя</p>
+
+            <p>Предмет: Англійська мова</p>
+
+            <p>Досвід: 17 років</p>
+
+            <p>Ціна: 240 грн/год, 400грн/год</p>
+
+            <p>Формат занять: 💻 Онлайн</p>
+
+            <div style="white-space: pre-line;">
+                Групові та парні заняття 🇬🇧
+👩‍🎓 Підлітки
+👩‍💼 Дорослі
+            </div>
+
+            <p>Телефон: <a href="tel:0736656012">0736656012</a></p>
+            <p><a href="https://www.instagram.com/_english_space_mn?mdxt=MW8xNThnenVka3d6aQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">Відвідати інстаграм викладача ▶</a></p>
+            <button id="shareCatalogBtn" type="button" class="share-button">
+                <span>🔗</span>Поділитися сторінкою викладача
+            </button>
+            <p class="tutor-id">ID анкети: 33</p>
+        </div>
+
+        <script>
+                //посилання блоку Поділитися з друзями
+            const shareButton = document.getElementById("shareCatalogBtn");
+
+            shareButton.addEventListener("click", async () => {
+                const shareData = {
+                    title: "Репетитор - Англійська мова",
+                    text: "Рекомендую: Олена ENGLISH SPACE",
+                    url: 'https://pavlenkoyurij-sudo.github.io/tutors/t-pages/33.html'
+                };
+            
+                try {
+                    if (navigator.share) {
+                        await navigator.share(shareData);
+                    } else {
+                        await navigator.clipboard.writeText(shareData.url);
+                        alert("Посилання скопійовано!");
+                    }
+                } catch (error) {
+                    if (error.name !== 'AbortError') {
+                        console.error("Помилка при спробі поділитися:", error);
+                    }                            
+                }
+            });      
+        </script>
+    </body>
+</html>
