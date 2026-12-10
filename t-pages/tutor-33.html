@@ -253,8 +253,9 @@
                     reviewTutorGrid.innerHTML += `
                         <div class="review-card">
                             <h3>${esc(review.author_name)}</h3>
-                            <p>Оцінка: ${esc(review.rating)}</p>
-                            <p>${esc(review.review_text)}</p>
+                            <p class="review-rating">
+                                ${"⭐".repeat(Number(review.rating))}</p>
+                            <p class="review-text">${esc(review.review_text)}</p>
                             <p>${new Date(review.created_at).toLocaleDateString()}</p>
                         </div>
                     `;
