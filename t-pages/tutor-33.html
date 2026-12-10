@@ -232,6 +232,7 @@
                             <h3>${esc(review.author_name)}</h3>
                             <p>Оцінка: ${esc(review.rating)}</p>
                             <p>${esc(review.review_text)}</p>
+                            <p>${new Date(review.created_at).toLocaleDateString()}</p>
                         </div>
                     `;
                 })
