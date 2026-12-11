@@ -33,7 +33,7 @@
             width: 200px;
             height: 200px;
             object-fit: cover;
-            border-radius: 8px;
+            border-radius: 50%;
         }
 
         .tutor-card {
@@ -53,23 +53,7 @@
             text-align: right;
         }
 
-        .share-button {
-            display: inline-flex;
-            align-items: center;
-            background-color: #17076f;
-            color: #fff !important;
-            border: none;
-            padding: 10px 20px;
-            font-size: 16px !important;
-            cursor: pointer;
-            border-radius: 20px;
-            transition: background-color 0.3s ease;
-        }
-
-        .share-button:hover {
-            background-color: #220897;
-            
-        }
+        
 
         .review-tutor-grid {
             display: flex;
@@ -179,6 +163,8 @@
 
             background: rgba(0,0,0,0.5);
 
+            /*box-shadow: 0 0 40px rgba(0,255,255,0.2);*/
+
             border-radius: 20px;
 
             backdrop-filter: blur(10px);
@@ -218,6 +204,183 @@
             opacity: 1;
         }
 
+         /* секція головного заголовка */
+        .main-heading {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 14px;
+            max-width: 1000px;
+            margin: 0;
+        }
+
+            
+
+
+        .advantages {
+            box-sizing: border-box;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: #EEE6DA;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        .advantages h2 {
+            color: #30245c;
+            margin-bottom: 25px;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .advantage-item {
+            box-sizing: border-box;
+            background-color: #FFFFFF;
+            padding: 22px 16px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.25s ease,
+                        background-color 0.25s ease;
+        }
+
+
+        .advantage-item:hover {
+            background-color: #f1ecfa;
+            transform: translateY(-3px);
+        }
+
+        .advantage-item span {
+            display: block;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .advantage-item h3 {
+            color: #30245c;
+            font-size: 18px;
+            margin: 0 0 10px;
+        }
+
+        .advantage-item p {
+            color: #514b5d;
+            font-size: 15px;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Мобільна версія */
+
+        @media (max-width: 600px) {
+            .advantages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .advantages {
+                padding: 20px 15px;
+            }
+        }
+
+        .contact-btn {
+            box-sizing: border-box;
+            width: 100%;
+            height: 76px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+
+            padding: 10px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: 14px;
+
+            background: rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            color: #30245c !important;
+            font-size: 16px !important;
+            font-weight: bold;
+            line-height: 1.3;
+            text-decoration: none;
+            cursor: pointer;
+
+            box-shadow:
+                0 4px 12px rgba(48, 36, 92, 0.10),
+                inset 0 1px 1px rgba(255, 255, 255, 0.7);
+
+            transition: all 0.25s ease;
+        }
+
+        .contact-btn:hover {
+            background: rgba(255, 255, 255, 0.55);
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 7px 18px rgba(48, 36, 92, 0.18),
+                inset 0 1px 2px rgba(255, 255, 255, 0.9);
+        }
+
+        .whatsapp {
+            background-color: #25D366;
+        }
+
+        .phone {
+            background-color: #645f80;
+        }
+
+        .instagram {
+            background-color: #A83DBB;
+        }
+
+        .share {
+            background-color: #514b5d;
+        }
+
+        /* Мобільна версія */
+
+        @media (max-width: 600px) {
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .school-contacts {
+            box-sizing: border-box;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: #EEE6DA;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        .central-section {
+            box-sizing: border-box;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: #EEE6DA;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
 
    
     </style>
@@ -227,35 +390,90 @@
         <a href="https://pavlenkoyurij-sudo.github.io/tutors/" class="share-button">◁ На головну</a>
 
         <div class="tutor-card">
+                 <div class="main-heading"> 
+                    <img src="https://kvnivreuwjgxqekaswed.supabase.co/storage/v1/object/public/tutor-photos/olena-33.jpeg" alt="Олена ENGLISH SPACE" width="200" height="200">
 
-            <img src="https://kvnivreuwjgxqekaswed.supabase.co/storage/v1/object/public/tutor-photos/olena-33.jpeg" alt="Олена ENGLISH SPACE" width="200" height="200">
+                    <h1>Школа англійської мови <br>"ENGLISH SPACE"</h1>
+                </div> 
+                
+                
+             <section class="advantages">
+                <h2>✨ Чому обирають ENGLISH SPACE?</h2>
 
-            <h1>Школа англійської мови 📚<br>"ENGLISH SPACE"</h1>
+                <div class="advantages-grid">
 
-            <p>📍 Місто: Запоріжжя</p>
+                    <div class="advantage-item">
+                        <span>🏆</span>
+                        <h3>17 років досвіду</h3>
+                        <p>Досвід викладання англійської мови.</p>
+                    </div>
 
-            <p>📚 Предмет: Англійська мова</p>
+                    <div class="advantage-item">
+                        <span>🎯</span>
+                        <h3>Різні рівні знань</h3>
+                        <p>Від початкового до просунутого рівня.</p>
+                    </div>
 
-            <p>🏆 Досвід: 17 років</p>
+                    <div class="advantage-item">
+                        <span>👥</span>
+                        <h3>Різні формати</h3>
+                        <p>Індивідуальні, парні та групові заняття.</p>
+                    </div>
 
-            <p>💰Ціна: 240 грн/год, 400грн/год</p>
+                    <div class="advantage-item">
+                        <span>🌍</span>
+                        <h3>Для підлітків і дорослих</h3>
+                        <p>Навчання для різного віку.</p>
+                    </div>
 
-            <p>💻 Формат занять: Онлайн</p>
+                </div>
+            </section>   
 
-            <div style="white-space: pre-line;">
-                ✔️ Англійська від нуля до просунутих
-                ✔️ Групові та парні заняття онлайн та офлайн 🇬🇧
-                ✔️ Цікаві та ефективні уроки
-                ✔️ 👩‍🎓 Підлітки
-                ✔️ 👩‍💼 Дорослі
-                 Вчи англійську мову цікаво 👌
+            
+
+            <div class="central-section" >
+                
+
+           
+            <h2>Вивчати з нами англійську онлайн весело та цікаво 📚</h2>
+
+                
+            
             </div>
 
-            <p>Телефон: <a href="tel:0736656012">0736656012</a></p>
-            <p><a href="https://www.instagram.com/_english_space_mn?mdxt=MW8xNThnenVka3d6aQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">Відвідати інстаграм ▶</a></p>
-            <button id="shareCatalogBtn" type="button" class="share-button">
-                <span>🔗</span>Поділитися сторінкою
-            </button>
+            
+
+
+            <section class="school-contacts">
+                <h2>📩 Зв'яжіться з нами</h2>
+
+                <div class="contacts-grid">
+
+                    <a href="https://wa.me/380993543017?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D0%B8%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D0%B5%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D1%82%D1%8F"
+                    class="contact-btn whatsapp">
+                        💬 Записатися через WhatsApp
+                    </a>
+
+                    <a href="tel:0736656012"
+                    class="contact-btn phone">
+                        📞 Зателефонувати
+                    </a>
+
+                    <a href="https://www.instagram.com/_english_space_mn/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-btn instagram">
+                        📸 Instagram школи
+                    </a>
+
+                    <button id="shareCatalogBtn"
+                            type="button"
+                            class="contact-btn share">
+                        🔗 Поділитися сторінкою
+                    </button>
+
+                </div>
+            </section>
 
 
             <section class="faq-section">
@@ -344,8 +562,8 @@
 
             shareButton.addEventListener("click", async () => {
                 const shareData = {
-                    title: "Репетитор - Англійська мова",
-                    text: "Рекомендую: школа англійської мови ENGLISH SPACE",
+                    title: "ENGLISH SPACE",
+                    text: "Рекомендую школу англійської мови ENGLISH SPACE",
                     url: 'https://pavlenkoyurij-sudo.github.io/tutors/t-pages/tutor-33.html'
                 };
             
