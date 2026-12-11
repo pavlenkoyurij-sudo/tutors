@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -157,6 +156,70 @@
             transition: background-color 0.3s ease;
         }
 
+        
+    .faq-section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        /*розділ "часті запатання*/
+        .faq-section h2 {
+            color: rgb(18, 19, 19);
+            margin-bottom: 50px;
+        }
+
+
+        .faq-item {
+
+            max-width: 900px;
+
+            margin: 20px auto;
+
+            padding: 25px;
+
+            background: rgba(0,0,0,0.5);
+
+            box-shadow: 0 0 40px rgba(0,255,255,0.2);
+
+            border-radius: 20px;
+
+            backdrop-filter: blur(10px);
+
+            text-align: left;
+
+            margin-bottom: 20px;
+
+        }
+
+        .faq-item h3 {
+            color: rgb(202, 230, 248);
+            margin-bottom: 0;/*прибрали фіксований марджи, щоб не було дірки, коли блок закритий*/
+            cursor: pointer;
+        }
+
+        .faq-item p {
+            color: white;
+            line-height: 1.6;
+            margin: 0;
+            padding-top: 15px;/**/
+        }
+        
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            /*плавний перехід для висоти та прозорості*/
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+
+        }
+        
+        /*клас який ми додемо додавати за допомогою ява скрипт*/
+        .faq-answer.open {
+            max-height: 200px;/*значення має бути таким, щоб його вистачило для тексту*/
+            opacity: 1;
+        }
+
 
    
     </style>
@@ -169,25 +232,25 @@
 
             <img src="https://kvnivreuwjgxqekaswed.supabase.co/storage/v1/object/public/tutor-photos/default.jpeg" alt="Олена ENGLISH SPACE" width="200" height="200">
 
-            <h1>Школа англійської мови <br>"ENGLISH SPACE"</h1>
+            <h1>Школа англійської мови 📚<br>"ENGLISH SPACE"</h1>
 
-            <p>Місто: Запоріжжя</p>
+            <p>📍 Місто: Запоріжжя</p>
 
-            <p>Предмет: Англійська мова</p>
+            <p>📚 Предмет: Англійська мова</p>
 
-            <p>Досвід: 17 років</p>
+            <p>🏆 Досвід: 17 років</p>
 
-            <p>Ціна: 240 грн/год, 400грн/год</p>
+            <p>💰Ціна: 240 грн/год, 400грн/год</p>
 
-            <p>Формат занять: 💻 Онлайн</p>
+            <p>💻 Формат занять: Онлайн</p>
 
             <div style="white-space: pre-line;">
-                Англійська від нуля до просунутих
-                Групові та парні заняття онлайн та офлайн 🇬🇧
-                Цікаві та ефективні уроки
-                👩‍🎓 Підлітки
-                👩‍💼 Дорослі
-                Вчи англійську мову цікаво
+                ✔️ Англійська від нуля до просунутих
+                ✔️ Групові та парні заняття онлайн та офлайн 🇬🇧
+                ✔️ Цікаві та ефективні уроки
+                ✔️ 👩‍🎓 Підлітки
+                ✔️ 👩‍💼 Дорослі
+                 Вчи англійську мову цікаво 👌
             </div>
 
             <p>Телефон: <a href="tel:0736656012">0736656012</a></p>
@@ -195,6 +258,47 @@
             <button id="shareCatalogBtn" type="button" class="share-button">
                 <span>🔗</span>Поділитися сторінкою
             </button>
+
+
+            <section class="faq-section">
+                <h2>❓ Часті запитання</h2>
+
+
+                <div class="faq-item">
+                    <h3 onclick="toggleFAQ(this)">🎁 Чи є у вас безкоштовне пробне заняття?</h3>
+
+                    <div class="faq-answer">
+                    <p>Так, ми пропонуємо безкоштовне пробне заняття для того, щоб ви могли ознайомитися з нашим підходом та якістю освіти. Також ми визначаємо ваш поточний рівень знань та підбираємо програму.</p>
+                    </div>             
+                </div>
+
+                <div class="faq-item">
+                    <h3 onclick="toggleFAQ(this)">👩‍🏫 Чи проводите ви індивідуальні заняття?</h3>
+
+                    <div class="faq-answer">
+                    <p>Так, ми проводимо індивідуальні заняття для дітей, підлітків та дорослих. Програма підбирається відповідно до ваших цілей та поточного рівня знань.</p>
+                    </div>             
+                </div>
+
+                <div class="faq-item">
+                    <h3 onclick="toggleFAQ(this)">💻 Як проходять заняття?</h3>
+
+                    <div class="faq-answer">
+                    <p>Уроки проходять онлайн у ZOOM у зручний для вас час.</p>
+                    </div>             
+                </div>
+
+                <div class="faq-item">
+                    <h3 onclick="toggleFAQ(this)">🔄️Чи можна змінити викладача?</h3>
+
+                    <div class="faq-answer">
+                    <p>Так, якщо виникне така потреба, ми підберемо для вас іншого викладача.</p>
+                    </div>             
+                </div>
+
+
+            </section>
+
 
             <h2>Відгуки батьків та учнів</h2>
             
@@ -377,7 +481,35 @@
 
             sendReviewBtn.addEventListener("click", sendReview);
 
+
+
+            //робота блоку ФАК
+        function toggleFAQ(question) {
+
+            let answer = question.nextElementSibling;
+
+            //перевіряємо чи саме ця відповідь відкрита
+            let isOpen = answer.classList.contains('open');
+
+            //закриваємо всі інші відповіді
+            document.querySelectorAll('.faq-answer').forEach(ans => {
+                if (ans !== answer) {         
+                    ans.classList.remove('open');
+                }
+            });
+
+            //якщо поточна була відкрита - закриваємо її, якщо закрита - відкриваємо
+            answer.classList.toggle('open');
+        }
+
+
+
+
         </script>
+
+
+
+
        
     </body>
 </html>
