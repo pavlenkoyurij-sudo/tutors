@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -113,6 +114,50 @@
             letter-spacing: 3px; /* Трохи збільшує відстань між зірками */
         }
 
+        /*--- форма для відгуків ---*/
+        .review-form {
+            box-sizing: border-box;
+            background-color: #f9f9f9;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px auto;
+            max-width: 900px;
+
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .review-form input,
+        .review-form select,
+        .review-form textarea {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .review-form textarea {
+            resize: vertical; /* Дозволяє змінювати розмір по вертикалі */
+            min-height: 50px; /* Мінімальна висота текстового поля */
+        }
+
+        .review-form button {
+            background-color: #17076f;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+
    
     </style>
     </head>
@@ -151,12 +196,37 @@
                 <span>🔗</span>Поділитися сторінкою
             </button>
 
-            <h2>Відгуки батьків та учнів:</h2>
+            <h2>Відгуки батьків та учнів</h2>
             
                 <div class="review-tutor-grid" id="reviewTutorGrid">
                     <!--відгуки будуть додані сюди-->
                 </div> 
+
+
+                <h3>Залишити відгук:</h3>
             
+            <div class="review-form">
+                
+                
+                    <label for="reviewName">Ваше ім'я:</label>
+                    <input type="text" id="reviewName" placeholder="Введіть ваше ім'я">
+
+                    <label for="reviewRating">Ваша оцінка:</label>
+                    <select id="reviewRating">
+                        <option value="">Оберіть оцінку</option>
+                        <option value="5">5 зірок</option>
+                        <option value="4">4 зірки</option>
+                        <option value="3">3 зірки</option>
+                        <option value="2">2 зірки</option>
+                        <option value="1">1 зірка</option>
+                    </select>
+
+                    <label for="reviewText">Ваш відгук:</label>
+                    <textarea id="reviewText" placeholder="Напишіть ваш відгук. Повідомлення з нецинзурною лексикою або образливими висловлюваннями не публікується!"></textarea>
+
+                    <button type="button" id="sendReviewBtn">Надіслати відгук</button>
+                </div>
+
 
             <p class="tutor-id">ID анкети: 33</p>
         </div>
@@ -263,6 +333,49 @@
             }
 
             loadReviews();
+
+            async function sendReview() {
+
+                if (!supabaseClient) {
+                    console.error("Supabase client не створено");
+                    return;
+                }
+                const reviewName = document.getElementById("reviewName").value.trim();
+                const reviewRating = document.getElementById("reviewRating").value;
+                const reviewText = document.getElementById("reviewText").value.trim();
+
+                if (!reviewName || !reviewRating || !reviewText) {
+                    alert("Будь ласка, заповніть всі поля форми.");
+                    return;
+                }
+
+                const { data, error } = await supabaseClient
+                    .from("reviews")
+                    .insert([
+                        {
+                            tutor_id: 33,
+                            author_name: reviewName,
+                            rating: Number(reviewRating),
+                            review_text: reviewText,
+                            approved: false // Відгук спочатку не схвалений
+                        }
+                    ]);
+
+                if (error) {
+                    console.error("Помилка при надсиланні відгуку:", error);
+                    alert("Сталася помилка при надсиланні відгуку. Спробуйте ще раз.");
+                    return;
+                }
+
+                alert("Дякуємо за ваш відгук! Він буде опублікований після модерації.");
+
+                document.getElementById("reviewName").value = "";
+                document.getElementById("reviewRating").value = "";
+                document.getElementById("reviewText").value = "";
+
+            }
+
+            sendReviewBtn.addEventListener("click", sendReview);
 
         </script>
        
