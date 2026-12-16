@@ -365,3 +365,183 @@
                 behavior: "smooth"//забезпечує плавний скролінг
             });
         });
+
+
+        // керування відгуками
+            
+            //const supabaseUrl = "https://kvnivreuwjgxqekaswed.supabase.co";
+            //const supabaseKey = "sb_publishable_lFliydUt3DSoAuntl79FdA_zHUVZpga";                
+            //let supabaseClient = null;
+        const reviewsContainer = document.getElementById("reviewsContainer");
+        let currentReviewIndex = 0;
+        let allReviews = [];
+
+
+            if (window.supabase) {
+                supabaseClient = window.supabase.createClient(
+                    supabaseUrl,
+                    supabaseKey
+                );
+
+                
+            }
+
+            const reviewForm = document.getElementById("reviewForm");
+
+            reviewForm.addEventListener("submit", async function(event) {
+                event.preventDefault();
+
+                const authorName = document.getElementById("reviewAuthor").value;
+                const reviewText = document.getElementById("reviewText").value;
+                const rating = document.getElementById("reviewRating").value;
+
+                const { error } = await supabaseClient
+                    .from("reviews")
+                    .insert([
+                        {
+                            tutor_id: null,
+                            author_name: authorName,
+                            review_text: reviewText,
+                            rating: Number(rating),
+                            approved: false
+                        }
+                    ]);
+
+                    if (error) {
+                        console.log("Помилка надсилання відгуку:", error);
+                        alert ("Не вдалося наділлати відгук. Спробуйте ще раз.");
+                        return;
+                    }
+
+                    alert("Дякуємо! Ваш відгук надіслано на модерацію.");
+                    reviewForm.reset();
+            });
+            
+
+            async function loadReviews() {
+
+                let data = null;
+                let error = null;
+
+
+                console.log("Supabase client:", supabaseClient);
+                if (!supabaseClient) {
+                    console.error("Клієнт не створено");
+                    return;
+                }
+
+                if (supabaseClient) {
+                    const result = await supabaseClient
+                        .from("reviews")
+                        .select("*")
+                        
+                        .eq("approved", true);
+
+                    console.log("Результат завантаження відгуків:", result.data);
+                    console.log("Помилка завантаження відгуків:", result.error);
+
+                    data = result.data;
+                    error = result.error;
+                } 
+
+                if (error) {
+                    console.error("Помилка завантаження відгуків:", error);
+                    return;
+                }
+
+                allReviews = data;
+                currentReviewIndex = 0;//починаємо перегляд з першого відгуку
+                renderReviews(data);
+            }
+
+            function renderReviews(data) {
+                if (!data) return;
+
+                
+
+                reviewsContainer.innerHTML = "";
+
+                allReviews.slice(currentReviewIndex, currentReviewIndex + 2).forEach(review => {
+                    reviewsContainer.innerHTML += `
+                        <div class="review-card">
+                            <h3>${esc(review.author_name)}</h3>
+                            <p class="review-rating">
+                                ${"⭐".repeat(Number(review.rating))}</p>
+                            <p class="review-text">${esc(review.review_text)}</p>
+                            <p>${new Date(review.created_at).toLocaleDateString()}</p>
+                        </div>
+                    `;
+                })
+            }
+
+            document.getElementById("nextReview").addEventListener("click", function() {
+                console.log("Натиснуто наступний");
+                if (currentReviewIndex < allReviews.length - 2) {
+                    currentReviewIndex++;
+                    console.log("Новий індекс:", currentReviewIndex);
+                    renderReviews(allReviews);
+                }
+            });
+
+            document.getElementById("prevReview").addEventListener("click", function() {
+                
+                if (currentReviewIndex > 0) {
+                    currentReviewIndex--;
+                   
+                    renderReviews(allReviews);
+                }
+            });
+
+            loadReviews();
+
+
+
+
+
+            async function sendReview() {
+
+                if (!supabaseClient) {
+                    console.error("Supabase client не створено");
+                    return;
+                }
+                const reviewName = document.getElementById("reviewName").value.trim();
+                const reviewRating = document.getElementById("reviewRating").value;
+                const reviewText = document.getElementById("reviewText").value.trim();
+
+                if (!reviewName || !reviewRating || !reviewText) {
+                    alert("Будь ласка, заповніть всі поля форми.");
+                    return;
+                }
+
+                const { data, error } = await supabaseClient
+                    .from("reviews")
+                    .insert([
+                        {
+                            tutor_id: 33,
+                            author_name: reviewName,
+                            rating: Number(reviewRating),
+                            review_text: reviewText,
+                            approved: false // Відгук спочатку не схвалений
+                        }
+                    ]);
+
+                if (error) {
+                    console.error("Помилка при надсиланні відгуку:", error);
+                    alert("Сталася помилка при надсиланні відгуку. Спробуйте ще раз.");
+                    return;
+                }
+
+                alert("Дякуємо за ваш відгук! Він буде опублікований після модерації.");
+
+                document.getElementById("reviewName").value = "";
+                document.getElementById("reviewRating").value = "";
+                document.getElementById("reviewText").value = "";
+
+            }
+
+            sendReviewBtn.addEventListener("click", sendReview);
+
+
+
+           
+
