@@ -1,5 +1,7 @@
 
 
+
+
 body {
     background-image: url("images/background-image.jpeg");
     background-size: cover;/*розтягуємо картинку на весь екран*/
@@ -346,35 +348,7 @@ footer {
         line-height: 1.8;
     }
 
-        /*кнопка фаворитів - в обраному стані*/
-    .favorite-btn {
-        display: inline-block;
-        margin-top: 10px;
-        padding: 10px 16px;
-        border: none;
-        border-radius: 10px;
-        cursor: pointer;
-        font-size: 15px;
-        font-weight: bold;
-        transition: 0.3s;
-    }
-        /*кнопка фаворитів - не в обраному стані*/
-    .favorite-btn {
-        background: #444;
-        color: white;
-    }
-
-    .favorite-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-    }
-
-
-        /*поведінка кнопки при наведені курсору : кнопка фаворитів - в обраному стані*/
-    .favorite-btn.active {
-        background: #ff6600;
-        color: white;
-    }
+        
 
     
 
@@ -425,55 +399,7 @@ footer {
         margin: 0 auto 40px;
     }
 
-      /*--- сама картка відгуку ---*/
-    .review-card {
-        background-color: white;
-        border: 1px solid #e5e5e5;
-        border-radius: 16px;
-        padding: 20px;
-        
-        width: 100%;
-        max-width: 450px;
-        text-align: left;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-    }
-
-            /*--- верхня частина картки ---*/
-    .review-heder {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 12px;
-        font-weight: bold;
-    }
-
-    .review-autor {
-        color: #334;
-        font-size: 16px;
-    }
-
-
-    .review-stars {
-        color: #ffcc00;/*--- золотий колір зірочок ---*/
-        font-size: 14px;
-    }
-
-    .review-data {
-        color: #998;
-        font-size: 12px;
-        align-self: flex-end;
-    }
-
-    .review-text {
-        color: #181818;
-        font-size: 15px;
-        line-height: 1.6;/*--- збільшуємо відстант між рядками, щоб легче читалося ---*/
-        font-style: italic;/*--- робимо текст курсивом бо пряма мова відгуку ---*/
-        margin-bottom: 15px;
-    }
+      
 
 
         /*--- кнопка залишити відгук ---*/
@@ -1035,34 +961,34 @@ footer {
             }
         }
 
-          /*контейнер фаворитів ТОР 3*/
-        .favorites {
-            margin-top: 10px;
-            padding: 50px 20px;
-            text-align: center;
-            background-color: rgba(255,255,255,0.65);
-            backdrop-filter: blur(1px);
-    
-        }    
-    
-            /*--- контейнен(флекс-бокс) ---*/
-        .favorites-container {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            max-width: 1000px;
-            margin: 0 auto 40px;
-        }
-    
-        /* Однакова ширина карток у блоці favorites */
-        .favorites-container > .tutor-card,
-        .favorites-container > .tutor-card.premium {
-            flex: 0 1 300px;
-            width: 300px;
-            max-width: 100%;
-            box-sizing: border-box;
-        }
+        /*контейнер фаворитів ТОР 3*/
+    .favorites {
+        margin-top: 10px;
+        padding: 50px 20px;
+        text-align: center;
+        background-color: rgba(255,255,255,0.65);
+        backdrop-filter: blur(1px);
+
+    }    
+
+        /*--- контейнен(флекс-бокс) ---*/
+    .favorites-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        max-width: 1000px;
+        margin: 0 auto 40px;
+    }
+
+    /* Однакова ширина карток у блоці favorites */
+    .favorites-container > .tutor-card,
+    .favorites-container > .tutor-card.premium {
+        flex: 0 1 300px;
+        width: 300px;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
 
         /*--- Фейсбук секція та кнопка ---*/
     .facebook-section {
@@ -1098,8 +1024,7 @@ footer {
         text-decoration: none;
         font-weight: bold;
     }
-
-     /* секція вдячності */
+        /* секція вдячності */
     .gratitude-section {
         margin: 40px auto;
         padding: 30px 20px;
@@ -1175,8 +1100,7 @@ footer {
             font-size: 23px;
         }
     }
-
-    /* секція головного заголовка */
+        /* секція головного заголовка */
     .main-heading {
         display: flex;
         align-items: center;
@@ -1210,8 +1134,8 @@ footer {
             height: 48px;
         }
 
-    }    
-
+    }   
+    
      /*--- головна секція: центруємо тект, додаємо відступи ---*/
     .other-services-section {
         margin-top: 40px;
@@ -1252,19 +1176,123 @@ footer {
         text-decoration: none;
     }
 
-    
+    .nextReview-btn,
+    .prevReview-btn {
+        background-color: #c5dcfa;
+        color: #354b68;
+        border: 1px solid #a9c8ed;
+        border-radius: 20px;
+        margin: 10px;
+        padding: 10px 18px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .nextReview-btn:hover,
+    .prevReview-btn:hover {
+        background-color: #a9c8ed;
+        transform: translateY(-2px);
+    }
 
 
 
-    
+    /*--- сама картка відгуку ---*/
+        .review-card {
+            box-sizing: border-box;
+            background-color: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 20px;
+            
+            width: 100%;
+            max-width: 900px;
+            text-align: left;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 12px;
+            font-size: 16px;
+        }
 
+        .review-card h3,
+        .review-card p {
+            margin: 0;
+        }
 
-    
+        .review-text {
+            font-style: italic;
+        }
 
+        .review-rating {
+            color: #ffcc00; /* Золотий колір для зірок */
+            font-size: 18px;
+            letter-spacing: 3px; /* Трохи збільшує відстань між зірками */
+        }
 
+        /*--- форма для відгуків ---*/
+        .review-form {
+            box-sizing: border-box;
+            background-color: #f9f9f9;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px auto;
+            max-width: 900px;
+            
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
 
+        .review-form input,
+        .review-form select,
+        .review-form textarea {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
 
+        .review-form textarea {
+            resize: vertical; /* Дозволяє змінювати розмір по вертикалі */
+            min-height: 110px; /* Мінімальна висота текстового поля */
+        }
 
+        .review-form button {
+            background-color: #c5dcfa;
+            color: #354b68;
+            border: 1px solid #a9c8ed;
+            border-radius: 20px;
+            margin: 10px;
+            padding: 10px 18px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+        }
 
+        .review-form buttonr {
+            background-color: #a9c8ed;
+            transform: translateY(-2px);
+        }
 
+        .review-form h3 {
+            margin: 0 0 5px;
+        }
+
+        .review-form textarea::placeholder {
+            color: #777;
+            opacity: 1;
+        }
+
+        .review-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
 
