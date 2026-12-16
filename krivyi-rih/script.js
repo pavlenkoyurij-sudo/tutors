@@ -369,22 +369,20 @@
 
         // керування відгуками
             
-            //const supabaseUrl = "https://kvnivreuwjgxqekaswed.supabase.co";
-            //const supabaseKey = "sb_publishable_lFliydUt3DSoAuntl79FdA_zHUVZpga";                
-            //let supabaseClient = null;
+            
         const reviewsContainer = document.getElementById("reviewsContainer");
         let currentReviewIndex = 0;
         let allReviews = [];
 
 
-            if (window.supabase) {
-                supabaseClient = window.supabase.createClient(
-                    supabaseUrl,
-                    supabaseKey
-                );
+            //if (window.supabase) {
+               // supabaseClient = window.supabase.createClient(
+                   // supabaseUrl,
+                   // supabaseKey
+               // );
 
                 
-            }
+            //}
 
             const reviewForm = document.getElementById("reviewForm");
 
