@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Репетитор початкових класів | Чернігів</title>
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <link rel="canonical" href="https://pavlenkoyurij-sudo.github.io/tutors/t-pages/tutor-70.html" />
+    
+   
+
+    <style>
+        body {
+            background-image: url("../images/background-image.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-color: #f5f0e8;
+            /*font-family: 'Inter', sans-serif;*/
+            line-height: 1.5; /* Додасть трохи «повітря» між рядками */
+            font-size: 18px;
+            padding: 30px;
+        }
+
+        a[href] {
+            color: #0c033e;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .avatar-img {
+            width: 200px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+
+        .certificat-img {
+            width: 50%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .tutor-card {
+            box-sizing: border-box;
+            background-color: #EEE6DA;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .tutor-id {
+            font-size: 12px;
+            color: #555;
+            margin-top: 30px;
+            text-align: right;
+        }
+
+        
+
+        .review-tutor-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            
+        }
+
+       
+        /*--- сама картка відгуку ---*/
+        .review-card {
+            box-sizing: border-box;
+            background-color: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 20px;
+            
+            width: 100%;
+            max-width: 900px;
+            text-align: left;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 12px;
+            font-size: 16px;
+        }
+
+        .review-card h3,
+        .review-card p {
+            margin: 0;
+        }
+
+        .review-text {
+            font-style: italic;
+        }
+
+        .review-rating {
+            color: #ffcc00; /* Золотий колір для зірок */
+            font-size: 18px;
+            letter-spacing: 3px; /* Трохи збільшує відстань між зірками */
+        }
+
+        /*--- форма для відгуків ---*/
+        .review-form {
+            box-sizing: border-box;
+            background-color: #f9f9f9;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px auto;
+            max-width: 900px;
+
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .review-form input,
+        .review-form select,
+        .review-form textarea {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .review-form textarea {
+            resize: vertical; /* Дозволяє змінювати розмір по вертикалі */
+            min-height: 50px; /* Мінімальна висота текстового поля */
+        }
+
+        .review-form button {
+            background-color: #17076f;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        
+   
+         /* секція головного заголовка */
+        .main-heading {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 14px;
+            max-width: 1000px;
+            margin: 0;
+        }
+
+            
+
+
+        .advantages {
+            box-sizing: border-box;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: #EEE6DA;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        .advantages h2 {
+            color: #30245c;
+            margin-bottom: 25px;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .advantage-item {
+            box-sizing: border-box;
+            background-color: #FFFFFF;
+            padding: 22px 16px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.25s ease,
+                        background-color 0.25s ease;
+        }
+
+
+        .advantage-item:hover {
+            background-color: #f1ecfa;
+            transform: translateY(-3px);
+        }
+
+        .advantage-item span {
+            display: block;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .advantage-item h3 {
+            color: #30245c;
+            font-size: 18px;
+            margin: 0 0 10px;
+        }
+
+        .advantage-item p {
+            color: #514b5d;
+            font-size: 15px;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Мобільна версія */
+
+        @media (max-width: 600px) {
+            .advantages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .advantages {
+                padding: 20px 15px;
+            }
+        }
+
+        .contact-btn {
+            box-sizing: border-box;
+            width: 100%;
+            height: 76px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+
+            padding: 10px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: 14px;
+
+            background: rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+
+            color: black !important;
+            font-size: 16px !important;
+            font-weight: bold;
+            line-height: 1.3;
+            text-decoration: none;
+            cursor: pointer;
+
+            box-shadow:
+                0 4px 12px rgba(48, 36, 92, 0.10),
+                inset 0 1px 1px rgba(255, 255, 255, 0.7);
+
+            transition: all 0.25s ease;
+        }
+
+        .contact-btn:hover {
+            background: rgba(255, 255, 255, 0.55);
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 7px 18px rgba(48, 36, 92, 0.18),
+                inset 0 1px 2px rgba(255, 255, 255, 0.9);
+        }
+
+        .whatsapp {
+            background-color: #25D366;
+        }
+
+        .phone {
+            background-color: #8a79e7;
+        }
+
+        .instagram {
+            background-color: #A83DBB;
+        }
+
+        .share {
+            background-color: #e9b15d;
+        }
+
+        /* Мобільна версія */
+
+       /* @media (max-width: 600px) {
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+        }*/
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .school-contacts {
+            box-sizing: border-box;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: #EEE6DA;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        .central-section {
+            box-sizing: border-box;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: #EEE6DA;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+
+        .main-heading {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 15px;
+        }
+
+        .main-heading img {
+            width: 150px;
+            height: 150px;
+        }
+
+        .main-heading h1 {
+            font-size: 28px;
+            line-height: 1.25;
+            margin: 0;
+        }
+    }
+
+    @media (max-width: 600px) {
+
+        body {
+            padding: 12px;
+        }
+
+        .tutor-card {
+            padding: 16px;
+        }
+
+        .advantages {
+            padding: 18px 12px;
+        }
+
+        .advantage-item {
+            padding: 18px 12px;
+        }
+    }
+    /* Мобільна версія для контактів - кнопки в одну колонку*/
+    @media (max-width: 600px) {
+        .contacts-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+
+   
+    </style>
+    </head>
+    <body>
+
+        <a href="https://pavlenkoyurij-sudo.github.io/tutors/" class="share-button">◁ На головну</a>
+
+        <div class="tutor-card">
+                 <div class="main-heading"> 
+                    <img class="avatar-img" src="https://kvnivreuwjgxqekaswed.supabase.co/storage/v1/object/public/tutor-photos/mari.jpeg" alt="Репетитор початкох клсів КУРИКО Марія" width="200" height="200">
+
+                    <h1>Репетитор початкох класів <br>КУРИКО Марія</h1>
+                </div> 
+                
+                
+             <section class="advantages">
+                <h2>✨ Чому обирають мої послуги?</h2>
+                    <p>Допоможу вашій дитині полюбити навчання без сліз, стресу та перевтоми. Провожу індивідуальні заняття для учнів 1–4 класів: пояснюю складні теми простими словами та через гру.</p>
+                        <h3>З чим я допомагаю❓</h3>
+                        <strong>📚 Читання та письмо:</strong>
+                        <p>Вчимося читати швидко й усвідомлено, ставимо гарний почерк, розбираємо правила без нудного зубріння.</p>
+                        <strong>🧮 Математика:</strong> <p>Розвиваємо логіку, впевнено рахуємо та вчимося розуміти задачі, а не вгадувати відповідь.</p>
+                        <strong>🏠 Домашні завдання:</strong> <p>Вчимося виконувати уроки самостійно та без сварок у родині.</p>
+                        <strong>🏫 Підготовка до школи:</strong> <p>Адаптація до нового ритму, розвиток пам’яті, уваги та посидючості.</p>
+                        <p>🙋‍♀️ На першому занятті-знайомстві ми визначимо рівень знань дитини та складемо комфортний план занять.</p>
+
+                
+
+                    
+            </section>
+
+
+             <div class="central-section">
+                <h2>Освіта та сертифікати</h2>
+                    <p>Для мене важливо, щоб дитина на уроках почувалася в безпеці, розуміла матеріал і бачила сенс у навчанні. Постійно оновлюю свої знання, щоб поєднувати сучасні освітні стандарти з дбайливим психологічним підходом:</p>
+                    <p><strong>Методики Нової української школи (НУШ):</strong> викладаю за актуальними стандартами — через гру, дослідження та розуміння тем, а не механічне зазубрювання правил.</p>
+                    <img class="certificat-img" src="https://kvnivreuwjgxqekaswed.supabase.co/storage/v1/object/public/tutor-photos/nush-70.jpeg" alt="Сертифікат НУШ">
+
+                    <p><strong>Інклюзивна освіта та психологічна підтримка:</strong> вмію створити спокійну, підтримувальну атмосферу, враховую емоційний стан та індивідуальні особливості сприйняття кожної дитини.</p>
+                    <img class="certificat-img" src="https://kvnivreuwjgxqekaswed.supabase.co/storage/v1/object/public/tutor-photos/psih-70.jpeg" alt="Сертифікат Інклюзивна освіта та психологічна підтримка">
+
+                    <p><strong>Мотивація та розвиток («З учнями про освіту та кар’єру»):</strong> допомагаю дітям з раннього віку побачити, як шкільні знання пов’язані з реальним життям і майбутніми мріями, щоб навчання приносило щирий інтерес.</p>
+                    <img class="certificat-img" src="https://kvnivreuwjgxqekaswed.supabase.co/storage/v1/object/public/tutor-photos/car-70.jpeg" alt="Сертифікат З учнями про освіту та кар’єру">
+
+
+
+             </div>  
+
+            
+
+            <div class="central-section">
+                
+
+           
+            <h2>Деталі:</h2>
+             <p>📚 Формат занять:<br>💻 Онлайн. <br>🏠 У фахівця</p>
+             
+             <p>🏆 Досвід: 3 років</p>
+             <p>💰 від 300 грн - 60 хв.(індивідуально)</p>
+            <p>📍Чернігів</p>
+                
+            
+            </div>
+
+            
+
+
+            <section class="school-contacts">
+                <h2>📩 Зв'яжіться зі мною</h2>
+
+                <div class="contacts-grid">
+
+                    <a href="https://wa.me/380961856233?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D0%B8%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BD%D0%B5%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D1%82%D1%8F"
+                    class="contact-btn whatsapp">
+                        💬 Записатися через WhatsApp
+                    </a>
+
+                    <a href="tel:+380 96 185 6233"
+                    class="contact-btn phone">
+                        📞 Зателефонувати
+                    </a>
+
+                    <a href="https://www.facebook.com/share/1EXXvatMEp/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-btn instagram">
+                        Faceboock
+                    </a>
+
+                    <button id="shareCatalogBtn"
+                            type="button"
+                            class="contact-btn share">
+                        🔗 Поділитися сторінкою
+                    </button>
+
+                </div>
+            </section>
+
+
+           
+
+
+            <h2>Відгуки батьків та учнів</h2>
+            
+                <div class="review-tutor-grid" id="reviewTutorGrid">
+                    <!--відгуки будуть додані сюди-->
+                </div> 
+
+
+                <h3>Залишити відгук:</h3>
+            
+            <div class="review-form">
+                
+                
+                    <label for="reviewName">Ваше ім'я:</label>
+                    <input type="text" id="reviewName" placeholder="Введіть ваше ім'я">
+
+                    <label for="reviewRating">Ваша оцінка:</label>
+                    <select id="reviewRating">
+                        <option value="">Оберіть оцінку</option>
+                        <option value="5">5 зірок</option>
+                        <option value="4">4 зірки</option>
+                        <option value="3">3 зірки</option>
+                        <option value="2">2 зірки</option>
+                        <option value="1">1 зірка</option>
+                    </select>
+
+                    <label for="reviewText">Ваш відгук:</label>
+                    <textarea id="reviewText" placeholder="Напишіть ваш відгук. Повідомлення з нецинзурною лексикою або образливими висловлюваннями не публікується!"></textarea>
+
+                    <button type="button" id="sendReviewBtn">Надіслати відгук</button>
+                </div>
+
+
+            <p class="tutor-id">ID анкети: 33</p>
+        </div>
+
+          <!--посилання до супербази-->
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+        <script>
+                //посилання блоку Поділитися з друзями
+            const shareButton = document.getElementById("shareCatalogBtn");
+            const reviewTutorGrid = document.getElementById("reviewTutorGrid");
+                console.log(reviewTutorGrid);
+
+            shareButton.addEventListener("click", async () => {
+                const shareData = {
+                    title: "ENGLISH SPACE",
+                    text: "Рекомендую школу англійської мови ENGLISH SPACE",
+                    url: 'https://pavlenkoyurij-sudo.github.io/tutors/t-pages/tutor-70.html'
+                };
+            
+                try {
+                    if (navigator.share) {
+                        await navigator.share(shareData);
+                    } else {
+                        await navigator.clipboard.writeText(shareData.url);
+                        alert("Посилання скопійовано!");
+                    }
+                } catch (error) {
+                    if (error.name !== 'AbortError') {
+                        console.error("Помилка при спробі поділитися:", error);
+                    }                            
+                }
+            });   
+            
+            
+                    // Функція для екранування, захист від XSS атак
+            const esc = s => String(s ?? '').replace(/[&<>"']/g,
+                    c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+            
+            
+            const supabaseUrl = "https://kvnivreuwjgxqekaswed.supabase.co";
+            const supabaseKey = "sb_publishable_lFliydUt3DSoAuntl79FdA_zHUVZpga";
+
+                
+            let supabaseClient = null;
+            if (window.supabase) {
+                supabaseClient = window.supabase.createClient(
+                    supabaseUrl,
+                    supabaseKey
+                );
+
+                
+            }
+            
+
+            async function loadReviews() {
+
+                let data = null;
+                let error = null;
+
+
+                console.log("Supabase client:", supabaseClient);
+                if (!supabaseClient) {
+                    console.error("Клієнт не створено");
+                    return;
+                }
+
+                if (supabaseClient) {
+                    const result = await supabaseClient
+                        .from("reviews")
+                        .select("*")
+                        .eq("tutor_id", 70)
+                        .eq("approved", true);
+
+                    console.log("Результат завантаження відгуків:", result.data);
+                    console.log("Помилка завантаження відгуків:", result.error);
+
+                    data = result.data;
+                    error = result.error;
+                } 
+
+                if (error) {
+                    console.error("Помилка завантаження відгуків:", error);
+                    return;
+                }
+                renderReviews(data);
+            }
+
+            function renderReviews(data) {
+                if (!data) return;
+                reviewTutorGrid.innerHTML = "";
+
+                data.forEach(review => {
+                    reviewTutorGrid.innerHTML += `
+                        <div class="review-card">
+                            <h3>${esc(review.author_name)}</h3>
+                            <p class="review-rating">
+                                ${"⭐".repeat(Number(review.rating))}</p>
+                            <p class="review-text">${esc(review.review_text)}</p>
+                            <p>${new Date(review.created_at).toLocaleDateString()}</p>
+                        </div>
+                    `;
+                })
+            }
+
+            loadReviews();
+
+            async function sendReview() {
+
+                if (!supabaseClient) {
+                    console.error("Supabase client не створено");
+                    return;
+                }
+                const reviewName = document.getElementById("reviewName").value.trim();
+                const reviewRating = document.getElementById("reviewRating").value;
+                const reviewText = document.getElementById("reviewText").value.trim();
+
+                if (!reviewName || !reviewRating || !reviewText) {
+                    alert("Будь ласка, заповніть всі поля форми.");
+                    return;
+                }
+
+                const { data, error } = await supabaseClient
+                    .from("reviews")
+                    .insert([
+                        {
+                            tutor_id: 70,
+                            author_name: reviewName,
+                            rating: Number(reviewRating),
+                            review_text: reviewText,
+                            approved: false // Відгук спочатку не схвалений
+                        }
+                    ]);
+
+                if (error) {
+                    console.error("Помилка при надсиланні відгуку:", error);
+                    alert("Сталася помилка при надсиланні відгуку. Спробуйте ще раз.");
+                    return;
+                }
+
+                alert("Дякуємо за ваш відгук! Він буде опублікований після модерації.");
+
+                document.getElementById("reviewName").value = "";
+                document.getElementById("reviewRating").value = "";
+                document.getElementById("reviewText").value = "";
+
+            }
+
+            sendReviewBtn.addEventListener("click", sendReview);
+
+
+
+           
+
+
+
+
+        </script>
+
+
+
+
+       
+    </body>
+</html>
