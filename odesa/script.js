@@ -211,7 +211,7 @@
 
                         
                         
-                        ${tutor.isPremium && tutor.page ? `
+                        ${tutor.page ? `
                         <a class="premium-btn"
                         target="_blank"
                         rel="noopener noreferrer"
