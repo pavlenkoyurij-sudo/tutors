@@ -64,12 +64,21 @@
             }
 
             
-            //Функція сортування репетиторів по рейтингу
-            tutors.sort((a, b) =>
-                (Number(!!b.isPremium) - Number(!!a.isPremium)) ||
-                ((b.rating ?? 0) - (a.rating ?? 0))
-            );
-
+            // Сортування за преміумом, містом і рейтингом
+                tutors.sort((a, b) => {
+                    const premiumPriority =
+                        Number(!!b.isPremium) - Number(!!a.isPremium);
+                
+                    if (premiumPriority !== 0) return premiumPriority;
+                
+                    const cityPriority =
+                        Number(b.city === currentCity) -
+                        Number(a.city === currentCity);
+                
+                    if (cityPriority !== 0) return cityPriority;
+                
+                    return (b.rating ?? 0) - (a.rating ?? 0);
+                });
             renderTutors();
 
         }
