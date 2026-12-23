@@ -65,10 +65,13 @@
 
             
             //Функція сортування репетиторів по рейтингу
-            tutors.sort((a, b) =>
-                (Number(!!b.isPremium) - Number(!!a.isPremium)) ||
-                ((b.rating ?? 0) - (a.rating ?? 0))
-            );
+            function sortLocal(tutors) {
+                    return tutors.sort((a, b) =>
+                        (Number(b.city === currentCity) - Number(a.city === currentCity)) ||
+                        (Number(!!b.isPremium) - Number(!!a.isPremium)) ||
+                        ((b.rating ?? 0) - (a.rating ?? 0))
+                    );
+                }
 
             renderTutors();
 
